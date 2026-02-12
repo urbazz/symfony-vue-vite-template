@@ -63,9 +63,29 @@ RUN set -eux; \
 		xdebug \
 	;
 
+# ----------------------------------------------------
+# Node.js + Yarn (Corepack) - dev only
+# ----------------------------------------------------
+RUN apt-get update && apt-get install -y --no-install-recommends \
+	curl \
+	ca-certificates \
+	gnupg \
+	&& rm -rf /var/lib/apt/lists/*
+
+# Node 20 LTS
+RUN curl -fsSL https://deb.nodesource.com/setup_20.x | bash - \
+	&& apt-get update \
+	&& apt-get install -y --no-install-recommends nodejs \
+	&& rm -rf /var/lib/apt/lists/*
+
+# Enable Yarn via Corepack
+RUN corepack enable
+RUN corepack prepare yarn@1.22.22 --activate
+
 COPY --link frankenphp/conf.d/20-app.dev.ini $PHP_INI_DIR/app.conf.d/
 
 CMD [ "frankenphp", "run", "--config", "/etc/frankenphp/Caddyfile", "--watch" ]
+
 
 # Prod FrankenPHP image
 FROM frankenphp_base AS frankenphp_prod
