@@ -1,6 +1,7 @@
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 import symfonyPlugin from "vite-plugin-symfony";
+import { resolve } from "path";
 
 export default defineConfig({
     plugins: [
@@ -24,4 +25,10 @@ export default defineConfig({
             },
         },
     },
+
+    resolve: {
+        alias: {
+            '@': resolve('./node_modules'),
+        }
+    }
 });
